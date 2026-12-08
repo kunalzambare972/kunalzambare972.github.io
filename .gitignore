@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+# third-party captures of the reference site: keep locally, do not publish
+design-reference/screenshots/
+design-reference/capture-log.json
+# regenerate with `npm run screenshots`; too heavy for the repository
+screenshots/
+
+.claude/
