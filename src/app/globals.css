@@ -209,7 +209,8 @@
     background-color: color-mix(in srgb, var(--accent) 14%, transparent);
   }
   [data-target='stack1'] span,
-  [data-target='stack3'] span {
+  [data-target='stack3'] span,
+  [data-target='stack5'] span {
     bottom: auto;
     top: calc(100% + 4px);
   }
@@ -1094,14 +1095,16 @@
       grid-column: 9 / -1;
       grid-template-columns: 1fr;
     }
-    .show--invoice > .peek {
+    .show--invoice > .peek,
+    .show--signal > .peek {
       grid-column: 5 / -1;
       grid-row: 3;
       align-self: start;
       position: sticky;
       top: 14vh;
     }
-    .show--invoice > .show__body {
+    .show--invoice > .show__body,
+    .show--signal > .show__body {
       grid-column: 1 / 5;
       grid-row: 3;
       grid-template-columns: 1fr;
@@ -1749,6 +1752,68 @@
     color: var(--accent);
   }
 
+  /* ───────────────── Air cargo, signal and search graphics ───────────────── */
+  .visual .hull {
+    stroke: var(--accent);
+    stroke-dasharray: 6 8;
+  }
+  .visual .deck {
+    stroke: var(--color-ink-2);
+  }
+  .crate {
+    fill: color-mix(in srgb, var(--accent) 14%, var(--color-surface));
+    stroke: var(--accent);
+    animation: drop 8s var(--ease) infinite both;
+  }
+  .visual .slot {
+    stroke: var(--line);
+    stroke-dasharray: 4 4;
+  }
+  .visual .slot--full {
+    stroke: var(--accent);
+    stroke-dasharray: none;
+    fill: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .cg {
+    fill: var(--accent);
+    animation: sway 4s ease-in-out infinite alternate;
+  }
+  .visual .trace {
+    stroke: var(--color-ink);
+    stroke-width: 1.6;
+  }
+  .scan-x {
+    fill: var(--accent);
+    stroke: none;
+    animation: scan-x 6s linear infinite;
+  }
+  .caret {
+    fill: var(--accent);
+    stroke: none;
+    animation: pulse 1s steps(1) infinite;
+  }
+  .visual--search .field rect:first-child {
+    fill: none;
+  }
+  /* seven towers stand close together, so their labels carry the name only */
+  [data-target^='stack'] b {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    /* seven tower labels do not fit side by side on a phone; the towers stay tappable */
+    [data-target^='stack'] span {
+      display: none;
+    }
+  }
+  :root:is([data-quality='low'], [data-quality='static']) {
+    .crate,
+    .cg,
+    .scan-x,
+    .caret {
+      animation: none !important;
+    }
+  }
+
   /* ───────────────── Slow machines and off-screen graphics ───────────────── */
   .visual[data-off] * {
     animation-play-state: paused !important;
@@ -2071,7 +2136,7 @@
       top: 159px;
       width: 190%;
       margin: 0;
-      padding-top: 120px;
+      padding-top: 98px; /* start below the Experience label */
     }
     .netmap__line ul li {
       font-size: 17px;
@@ -2466,6 +2531,35 @@
   }
 }
 
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes sway {
+  from {
+    transform: translateX(-26px);
+  }
+  to {
+    transform: translateX(22px);
+  }
+}
+@keyframes scan-x {
+  to {
+    transform: translateX(800px);
+  }
+}
 @keyframes bars {
   to {
     height: 12px;

@@ -229,21 +229,21 @@ export function buildCity(): City {
   {
     const c = centre(2);
     projects.forEach((p, i) => {
-      const x = c.x + (i - 1.5) * 19;
+      const x = c.x + (i - (projects.length - 1) / 2) * Math.min(19, 60 / (projects.length - 1));
       const z = c.z + (i % 2 ? -12 : 6);
-      const h = [58, 44, 66, 38][i % 4];
+      const h = [58, 44, 66, 38, 52, 40, 60][i % 7];
       const pen = new Pen();
       let y = 0;
       while (y < h) {
         const bh = 5 + rand() * 8;
-        const w = 9 + rand() * 6;
-        pen.box(x + (rand() - 0.5) * 6, y, z + (rand() - 0.5) * 6, w, bh, w * 0.8, Math.ceil(bh / 2.4), rand() > 0.7);
+        const w = 5.5 + rand() * 3.5;
+        pen.box(x + (rand() - 0.5) * 2.5, y, z + (rand() - 0.5) * 6, w, bh, w * 0.8, Math.ceil(bh / 2.4), rand() > 0.7);
         y += bh + 0.8;
       }
       pen.line(v(x, y, z), v(x, y + 9, z));
       group.add(pen.mesh(p.accent, 0.5));
       group.add(points([v(x, y + 9, z)], p.accent, 5));
-      boxes.set(`stack${i}`, new THREE.Box3(v(x - 8, 0, z - 3), v(x + 8, y + 5, z + 3)));
+      boxes.set(`stack${i}`, new THREE.Box3(v(x - 4.5, 0, z - 3), v(x + 4.5, y + 5, z + 3)));
     });
     focus[2] = v(c.x, 28, c.z);
   }

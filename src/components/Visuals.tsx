@@ -195,7 +195,109 @@ function Follow() {
   );
 }
 
-const VISUALS = { inspection: Inspection, sphere: Sphere, invoice: Invoice, follow: Follow };
+/** Isometric pallet: boxes drop into place one by one. */
+function Cargo() {
+  // [x, y, z, width, depth, height] in pallet units
+  const boxes = [
+    [0, 0, 0, 3, 2, 2], [3, 0, 0, 3, 2, 1.5], [0, 2, 0, 2, 2, 1.5], [2, 2, 0, 4, 2, 2],
+    [3, 0, 1.5, 2, 2, 1.5], [0, 0, 2, 3, 2, 1.5], [2, 2, 2, 2, 2, 1.5], [0, 2, 1.5, 2, 2, 1.5],
+  ];
+  const iso = (x: number, y: number, z: number) => `${(330 + (x - y) * 40).toFixed(1)},${(170 + (x + y) * 21 - z * 34).toFixed(1)}`;
+  const face = (...p: [number, number, number][]) => p.map((q) => iso(...q)).join(' ');
+  return (
+    <figure className="visual visual--cargo">
+      <svg viewBox="0 0 880 440" role="img" aria-label="Illustration of boxes being packed onto a pallet under a curved fuselage">
+        <path className="hull" d="M70 350C70 30 590 30 590 350" />
+        <polygon className="deck" points={face([0, 0, 0], [6, 0, 0], [6, 4, 0], [0, 4, 0])} />
+        {[...boxes]
+          .sort((a, b) => a[2] - b[2] || a[0] + a[1] - (b[0] + b[1]))
+          .map(([x, y, z, w, d, h], i) => (
+            <g key={`${x}${y}${z}`} className="crate" style={{ animationDelay: `${i * 0.45}s` }}>
+              <polygon points={face([x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h])} />
+              <polygon points={face([x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h])} />
+              <polygon points={face([x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h])} />
+            </g>
+          ))}
+        <text x="630" y="92">
+          Pallet positions
+        </text>
+        {Array.from({ length: 12 }, (_, i) => (
+          <rect key={i} className={i % 5 === 4 ? 'slot' : 'slot slot--full'} x={630 + (i % 2) * 86} y={110 + Math.floor(i / 2) * 36} width="76" height="28" />
+        ))}
+        <text className="note" x="630" y="356">
+          CG inside limits
+        </text>
+        <path className="faint" d="M630 376H792M711 368v16" />
+        <circle className="cg" cx="711" cy="376" r="6" />
+      </svg>
+      <Tag>Illustration — not output from the planner</Tag>
+    </figure>
+  );
+}
+
+/** A sensor trace with the peaks picked out, and the loss measured under each. */
+function Signal() {
+  const peaks = [150, 370, 540, 720];
+  const depth = [70, 130, 45, 95];
+  const y = (x: number) => 190 - peaks.reduce((sum, p, i) => sum + depth[i] * Math.exp(-(((x - p) / 16) ** 2)), 0) + Math.sin(x / 7) * 4 + Math.sin(x / 3.1) * 2;
+  const trace = Array.from({ length: 201 }, (_, i) => `${i ? 'L' : 'M'}${40 + i * 4} ${y(40 + i * 4).toFixed(1)}`).join('');
+  return (
+    <figure className="visual visual--signal">
+      <svg viewBox="0 0 880 440" role="img" aria-label="Illustration of a sensor signal with detected peaks and measured metal loss">
+        <path className="faint" d="M40 90H840M40 140H840M40 190H840M40 300H840" />
+        <path className="trace" d={trace} />
+        <rect className="scan-x" x="40" y="40" width="2" height="180" />
+        {peaks.map((p, i) => (
+          <g key={p} className="field" style={{ animationDelay: `${i * 0.8}s` }}>
+            <circle cx={p} cy={y(p)} r="11" />
+            <path d={`M${p} ${y(p) + 12}V300`} />
+            <rect x={p - 22} y="300" width="44" height={depth[i] * 0.7} />
+          </g>
+        ))}
+        <text x="40" y="34">
+          Sensor signal
+        </text>
+        <text x="40" y="284">
+          Metal loss
+        </text>
+      </svg>
+      <Tag>Illustration with synthetic data — not inspection results</Tag>
+    </figure>
+  );
+}
+
+/** A question, then ranked papers lighting up. */
+function Search() {
+  return (
+    <figure className="visual visual--search">
+      <svg viewBox="0 0 880 440" role="img" aria-label="Illustration of a natural-language query returning ranked research papers">
+        <rect className="page" x="60" y="36" width="760" height="56" />
+        <circle cx="94" cy="62" r="11" />
+        <path d="M102 71l10 10" />
+        <text x="130" y="69">
+          Ask in plain language
+        </text>
+        <rect className="caret" x="340" y="50" width="2" height="28" />
+        {[0.94, 0.81, 0.73, 0.62, 0.55].map((score, i) => (
+          <g key={score} className="field" style={{ animationDelay: `${i * 0.5}s` }}>
+            <rect x="60" y={116 + i * 58} width="760" height="44" />
+            <text x="82" y={143 + i * 58}>
+              {`Paper ${i + 1}`}
+            </text>
+            <path d={`M190 ${138 + i * 58}h${220 + ((i * 67) % 150)}`} />
+            <rect x="630" y={132 + i * 58} width={score * 120} height="12" />
+            <text x="760" y={143 + i * 58}>
+              {score.toFixed(2)}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <Tag>Illustration with sample scores — not real search results</Tag>
+    </figure>
+  );
+}
+
+const VISUALS = { cargo: Cargo, inspection: Inspection, signal: Signal, sphere: Sphere, search: Search, invoice: Invoice, follow: Follow };
 
 export function Visual({ kind }: { kind: Project['visual'] }) {
   const Chosen = VISUALS[kind];

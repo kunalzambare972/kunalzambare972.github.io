@@ -105,7 +105,7 @@ It appears in the case file under "From the workshop". To replace an illustratio
 | `src/app/` | Routes, metadata, design tokens and styles (`globals.css`) |
 | `src/components/Shell.tsx` | Header, line diagram, next-stop console, network map, train doors |
 | `src/components/Motion.tsx` | Scroll to train position, headline and block reveals |
-| `src/components/Visuals.tsx` | Project visuals: three illustrations and the real robot footage |
+| `src/components/Visuals.tsx` | Project visuals: illustrations and the real robot footage |
 | `src/world/city.ts` | Procedural city: seven landmarks, railway, roads, skyline, sky |
 | `src/world/scene.ts` | Camera, bloom, detection boxes, telemetry |
 | `src/lib/` | Scroll mapping and graphics tiers (both tested), smooth-scroll helper |
@@ -168,5 +168,5 @@ end of the site; its text lives in `inspiration` in [`src/content.ts`](src/conte
 
 - Spherical Robot footage, camera frames and the IMU plot come from
   [kunalzambare972/spherical_bot](https://github.com/kunalzambare972/spherical_bot) (MIT).
-- The inspection, invoice and follow-me graphics are illustrations and are labelled as such. The invoice values are placeholders.
+- Every other project graphic is an illustration and is labelled as one. Values shown inside them are placeholders.
 - Inferra is fictional. The route distance and speed read-outs are decorative.

@@ -7,7 +7,8 @@ import { RideLink } from '@/components/Shell';
 
 export const metadata: Metadata = {
   title: 'Case files',
-  description: 'Selected projects: industrial visual inspection, a spherical robot, invoice document intelligence and a human-following carrier.',
+  description:
+    'Selected projects: reinforcement learning for air cargo loading, pill and pipeline inspection, a spherical robot, semantic paper search and document intelligence.',
 };
 
 export default function Projects() {
@@ -20,7 +21,7 @@ export default function Projects() {
           Different machines. <em>Same discipline.</em>
         </h1>
         <p className="lede" data-reveal>
-          Four projects, each taken from sensor or document to something a person can use.
+          Research work and self-built tools, each taken from data to something a person can use.
         </p>
       </header>
       <div className="sheet" data-opaque>

@@ -20,7 +20,7 @@ const launch = () =>
 const problems = [];
 const links = new Set();
 const IDS = ['about', 'projects', 'experience', 'skills', 'education', 'contact'];
-const SLUGS = ['visual-inspection', 'spherical-robot', 'invoice-intelligence', 'luggage-carrier'];
+const SLUGS = ['air-cargo-loading', 'visual-inspection', 'pipeline-inspection', 'spherical-robot', 'paper-search', 'invoice-intelligence', 'luggage-carrier'];
 
 async function open(name, viewport, extra = {}) {
   const browser = await launch();
@@ -89,7 +89,7 @@ async function tour(name, viewport, extra) {
       }
     }
     if (id === 'projects') {
-      for (const [k, kind] of ['inspection', 'sphere', 'invoice', 'follow'].entries()) {
+      for (const [k, kind] of ['cargo', 'inspection', 'signal', 'sphere', 'search', 'invoice', 'follow'].entries()) {
         await scrollTo(page, await topOf(page, `.show--${kind}`));
         await shot(`project-${k + 1}-${kind}`);
         await scrollTo(page, (await topOf(page, `.show--${kind}`)) + vh * 0.75);
@@ -226,7 +226,7 @@ for (const [name, viewport] of [
   await scrollTo(page, top);
   await page.waitForTimeout(1200);
   await shot('tower-detections');
-  await page.locator('[data-target="stack1"]').click();
+  await page.locator('a.detection[href*="spherical-robot"]').click();
   await page.waitForURL('**/projects/spherical-robot/', { timeout: 5000 }).catch(() => check(false, 'clicking a tower opens its case file'));
   await page.waitForTimeout(1800);
   await page.goBack();
@@ -327,7 +327,7 @@ for (const [name, viewport] of [
   );
   await page.waitForTimeout(1500);
   await scrollTo(page, await topOf(page, '.sheet'));
-  await page.locator('.index li').nth(2).locator('a').hover();
+  await page.locator('.index li', { hasText: 'Invoice Document' }).locator('a').hover();
   await page.waitForTimeout(900);
   check(await page.locator('.index__window .visual--invoice').count(), 'case index preview follows the pointer');
   await shot('case-index');

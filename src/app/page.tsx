@@ -113,10 +113,11 @@ export default function Home() {
         <header className="opener">
           <Plate index={2} note="Selected projects" />
           <h2 id="projects-title" className="display display--xl" data-split>
-            Four machines, <em>one habit:</em> make it run.
+            Machine learning that <em>ships.</em>
           </h2>
           <p className="lede" data-reveal>
-            Inspection lines, a rolling robot, a document reader and a cart that follows you. Each tower at this stop is one of them.
+            Seven projects across reinforcement learning, computer vision, edge AI and document AI, from research at IIT Bombay to self-built tools. Each
+            tower at this stop is one of them.
           </p>
         </header>
 

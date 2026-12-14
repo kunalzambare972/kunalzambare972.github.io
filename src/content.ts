@@ -1,5 +1,6 @@
 /**
- * Every word about Kunal lives here. Source of truth: the updated resume (Dec 2026).
+ * Every word about Kunal lives here. Source of truth: the detailed resume (Dec 2026).
+ * The phone number on the resume is deliberately not published.
  */
 
 export const person = {
@@ -72,37 +73,73 @@ export type Project = {
   pipeline: { step: string; detail: string }[];
   links: { label: string; href: string }[];
   media: { type: 'video' | 'image'; src: string; poster?: string; caption: string }[];
-  visual: 'inspection' | 'sphere' | 'invoice' | 'follow';
+  visual: 'cargo' | 'inspection' | 'signal' | 'sphere' | 'search' | 'invoice' | 'follow';
 };
 
 export const projects: Project[] = [
   {
+    slug: 'air-cargo-loading',
+    title: 'Destination-Aware 3D Packing of Air Cargo',
+    short: 'Air cargo',
+    kind: 'Research work · FedEx ALFA, IIT Bombay · Mar 2026 – Present',
+    accent: '#55e0c4',
+    summary:
+      'Automated load planning for air cargo freighters: which cargo flies, how it is packed onto pallets and where each pallet stands, across a route with intermediate stops.',
+    problem:
+      'A plan must respect curved-fuselage height, single-door access, stability, weight and centre-of-gravity limits on the main deck, while getting as much volume on board as it can.',
+    contribution: [
+      'Developed a transformer-based PPO policy that scores item placements over empty-space pallet representations, with action masks for placement and centre-of-gravity feasibility.',
+      'Trained it with masked PPO over a 10-million-step run, with behaviour cloning and DAgger in the training toolkit.',
+      'Implemented online lookahead and offline whole-manifest planners as baselines across five freighter types.',
+      'Built a Unity 3D visualiser with a Python bridge, violation warnings, plan editing with live centre-of-gravity impact and a local LLM (Ollama) assistant.',
+      'The project includes a seeded instance generator, a geometry and balance simulator and an independent checker that verifies every plan.',
+    ],
+    stack: ['Python', 'PPO', 'Reinforcement Learning', 'Transformers', 'Unity 3D', 'Ollama'],
+    metrics: [
+      { value: '73.6%', label: 'volume utilisation on 50 unseen instances (offline baseline 72.7%)' },
+      { value: '≈2×', label: 'faster planning than the offline baseline' },
+      { value: '400+', label: 'automated tests, with seeded and reproducible runs' },
+    ],
+    pipeline: [
+      { step: 'Generate', detail: 'Seeded instances' },
+      { step: 'Plan', detail: 'Online, offline, RL' },
+      { step: 'Simulate', detail: 'Geometry and balance' },
+      { step: 'Check', detail: 'Independent verifier' },
+      { step: 'Compare', detail: 'Utilisation, deferrals, balance' },
+      { step: 'Visualise', detail: 'Unity 3D' },
+    ],
+    links: [],
+    media: [],
+    visual: 'cargo',
+  },
+  {
     slug: 'visual-inspection',
-    title: 'Industrial Visual Inspection',
-    short: 'Inspection',
-    kind: 'Research work · IIT Bombay, IEOR',
+    title: 'Real-Time Inspection of Pharma Pills',
+    short: 'Pill inspection',
+    kind: 'Research work · IIT Bombay, IEOR · Prof. P. Balamurugan',
     accent: '#d2ee5a',
     summary:
-      'A real-time defect detection system for pills on high-speed manufacturing lines, from PLC-triggered cameras to a live inspection dashboard.',
+      'Detects defects in pharmaceutical pills while they move on a conveyor belt, from PLC-triggered cameras to accept or reject signals and a live dashboard.',
     problem:
       'Defects have to be caught while products are still moving, across pills that differ widely in shape, size and texture, within real-time industrial limits.',
     contribution: [
-      'Integrated PLC-triggered multi-camera acquisition with a C++ inference pipeline using ONNX Runtime and the FLIR Spinnaker SDK.',
-      'Built a Flask + Jinja2 inspection dashboard with role-based access control, covering annotation, retraining and deployment, with live statistics driven by watchdog event monitoring.',
-      'Created the data and training workflow, including a custom Flask-based YOLO annotation tool, and trained a YOLOv8 defect detection model.',
-      'Benchmarked lightweight Segment Anything variants for anomaly detection and segmentation-assisted analysis, and selected MobileSAM.',
+      'Designed a multi-threaded C++ application with separate acquisition, inference, result and image-saving threads connected by thread-safe queues.',
+      'Converted PyTorch models to ONNX for C++ inference with ONNX Runtime, ran GPU inference with TensorRT and sent accept or reject results back to the PLC.',
+      'Built the data loop: a custom Flask YOLO annotation tool, dataset cleaning and versioning, and a YOLOv8 defect detector.',
+      'Benchmarked lightweight Segment Anything models and selected MobileSAM.',
+      'Built a Flask and Jinja2 dashboard with role-based access, camera setup, auto-annotation, threshold tuning, retraining, deployment and live statistics.',
     ],
-    stack: ['C++', 'Python', 'ONNX Runtime', 'Spinnaker SDK', 'YOLOv8', 'MobileSAM', 'Flask', 'Jinja2'],
+    stack: ['C++', 'Python', 'PyTorch', 'ONNX Runtime', 'TensorRT', 'Spinnaker SDK', 'libplctag (PLC)', 'YOLOv8', 'MobileSAM', 'Flask', 'Jinja2'],
     metrics: [
       { value: '0.67', label: 'mAP, YOLOv8 defect detector' },
-      { value: '≈40%', label: 'faster inference with MobileSAM' },
-      { value: '120–150', label: 'ms per MobileSAM inference' },
+      { value: '5×', label: 'faster capture with the C++ and ONNX Runtime pipeline' },
+      { value: '≈40%', label: 'faster inference with MobileSAM, at 120–150 ms' },
     ],
     pipeline: [
       { step: 'Trigger', detail: 'PLC signal' },
-      { step: 'Capture', detail: 'Multi-camera, Spinnaker SDK' },
-      { step: 'Infer', detail: 'C++ with ONNX Runtime' },
-      { step: 'Monitor', detail: 'Watchdog events' },
+      { step: 'Capture', detail: 'FLIR multi-camera' },
+      { step: 'Infer', detail: 'ONNX Runtime, TensorRT' },
+      { step: 'Decide', detail: 'Accept or reject to PLC' },
       { step: 'Review', detail: 'Flask dashboard' },
       { step: 'Retrain', detail: 'Annotate, train, deploy' },
     ],
@@ -111,11 +148,41 @@ export const projects: Project[] = [
     visual: 'inspection',
   },
   {
+    slug: 'pipeline-inspection',
+    title: 'Pipeline Inspection Data Acquisition',
+    short: 'Pipeline',
+    kind: 'Research work · IIT Bombay, Systems and Control · Aug – Dec 2024',
+    accent: '#6fc3ff',
+    summary: 'Software that turns a pipeline inspection robot’s sensor readings into metal loss measurements for Indian Oil Corporation.',
+    problem:
+      'The robot produces large sensor datasets. Metal loss has to be found and measured from peaks in those signals, then reported in a form stakeholders can use.',
+    contribution: [
+      'Developed Python peak detection and metal loss calculation from the sensor signals.',
+      'Wrote scripts to process large sensor datasets.',
+      'Automated structured Excel reports and built interactive visualisations for stakeholders.',
+    ],
+    stack: ['Python', 'Sensor Data', 'Data Pipelines'],
+    metrics: [
+      { value: 'Peaks', label: 'detected in sensor signals and converted to metal loss' },
+      { value: 'Excel', label: 'structured reports generated automatically' },
+    ],
+    pipeline: [
+      { step: 'Sense', detail: 'Robot sensor readings' },
+      { step: 'Detect', detail: 'Signal peaks, Python' },
+      { step: 'Measure', detail: 'Metal loss' },
+      { step: 'Report', detail: 'Automated Excel' },
+      { step: 'Explore', detail: 'Interactive visualisations' },
+    ],
+    links: [],
+    media: [],
+    visual: 'signal',
+  },
+  {
     slug: 'spherical-robot',
     title: 'Spherical Robot',
     short: 'Sphere bot',
     kind: 'Research project · IIT Bombay, Systems and Control',
-    accent: '#55e0c4',
+    accent: '#c9b8ff',
     summary:
       'A ball-shaped robot that perceives its surroundings on board: quantised object detection on a Raspberry Pi, stabilised with IMU feedback.',
     problem:
@@ -156,6 +223,38 @@ export const projects: Project[] = [
     visual: 'sphere',
   },
   {
+    slug: 'paper-search',
+    title: 'Research Paper Search Tool',
+    short: 'Paper search',
+    kind: 'Self project',
+    accent: '#ff6b45',
+    summary: 'Natural-language search over research papers: semantic retrieval across more than a million embeddings, refined by an LLM.',
+    problem:
+      'Papers sit on conference sites with different page structures, and keyword search misses what a reader actually means.',
+    contribution: [
+      'Scraped 50,000+ papers from 8 conferences with BeautifulSoup, handling varied HTML page structures.',
+      'Built semantic search with Hugging Face models, FAISS and retrieval-augmented generation (RAG).',
+      'Built a Flask app that refines FAISS results with an LLM for natural-language paper search.',
+    ],
+    stack: ['Python', 'BeautifulSoup', 'Hugging Face', 'FAISS', 'RAG', 'Flask'],
+    metrics: [
+      { value: '50,000+', label: 'papers from 8 conferences' },
+      { value: '<2 s', label: 'per query, ranking 1M+ embeddings' },
+      { value: '100+', label: 'users' },
+    ],
+    pipeline: [
+      { step: 'Scrape', detail: 'BeautifulSoup' },
+      { step: 'Embed', detail: 'Hugging Face models' },
+      { step: 'Index', detail: 'FAISS' },
+      { step: 'Retrieve', detail: 'RAG' },
+      { step: 'Refine', detail: 'LLM' },
+      { step: 'Serve', detail: 'Flask app' },
+    ],
+    links: [],
+    media: [],
+    visual: 'search',
+  },
+  {
     slug: 'invoice-intelligence',
     title: 'Invoice Document Intelligence Engine',
     short: 'Invoices',
@@ -167,19 +266,19 @@ export const projects: Project[] = [
       'Every vendor lays out an invoice differently, so fixed templates break. Fields have to be found by meaning and position, including inside tables, on formats not seen before.',
     contribution: [
       'Combined deep OCR with structural document analysis using PaddleOCR PP-Structure and table-aware vision models.',
-      'Reconstructed text spatially to preserve the relationships that layout carries.',
-      'Ran inference with GPU acceleration.',
+      'Reconstructed text spatially and ran GPU-accelerated inference.',
       'Normalised results with rule-guided NLP and probabilistic field matching in Python to produce structured output.',
+      'Accepts PDFs, scanned images, folder trees and ZIP archives, with a Flask review interface and a command-line tool for batch processing.',
     ],
-    stack: ['Python', 'PaddleOCR PP-Structure', 'OCR', 'NLP', 'GPU inference'],
+    stack: ['Python', 'PaddleOCR PP-Structure', 'OCR', 'NLP', 'Flask', 'GPU inference'],
     metrics: [{ value: 'PDF → data', label: 'structured fields across unseen invoice formats' }],
     pipeline: [
-      { step: 'Ingest', detail: 'PDF bill' },
+      { step: 'Ingest', detail: 'PDF, image or ZIP' },
       { step: 'Read', detail: 'PP-Structure OCR' },
       { step: 'Rebuild', detail: 'Spatial text layout' },
       { step: 'Normalise', detail: 'Rule-guided NLP' },
       { step: 'Match', detail: 'Probabilistic fields' },
-      { step: 'Emit', detail: 'Machine-readable output' },
+      { step: 'Review', detail: 'Flask or command line' },
     ],
     links: [],
     media: [],
@@ -225,9 +324,11 @@ export const experience = [
     place: 'Mumbai, IN',
     headline: 'Reinforcement learning for air cargo loading',
     points: [
-      'Developed a transformer-based PPO reinforcement learning policy for constrained air cargo loading, scoring item placements over empty-space (EMS) pallet representations with action masks for placement and center-of-gravity feasibility.',
-      'Implemented offline (whole-manifest) and online (lookahead) planners for pallet allocation, 3D packing, aircraft position assignment and center-of-gravity balancing across five freighter aircraft types, as baselines for the RL planner.',
-      'Built a Unity 3D visualization interface that runs the planners through a Python bridge and renders pallet and box placement in each aircraft hold, with violation warnings, plan editing with live center-of-gravity impact and a local LLM (Ollama) assistant.',
+      'Developed a transformer-based PPO reinforcement learning policy for constrained air cargo loading, with action masks for placement and centre-of-gravity feasibility.',
+      'On 50 unseen instances it reached 73.6% volume utilisation against 72.7% for the offline baseline, planned about 2× faster and produced a legal plan every time.',
+      'Implemented offline (whole-manifest) and online (lookahead) planners for pallet allocation, 3D packing, aircraft position assignment and balancing across five freighter types.',
+      'Trained with masked PPO over a 10-million-step run, with behaviour cloning and DAgger in the toolkit, and compared planners on held-out instances.',
+      'Built a Unity 3D visualiser with a Python bridge, violation warnings, plan editing with live centre-of-gravity impact and a local LLM (Ollama) assistant.',
     ],
     stack: ['Reinforcement Learning', 'PPO', 'Transformers', 'Python', 'Unity 3D', 'Ollama'],
   },
@@ -239,12 +340,13 @@ export const experience = [
     guide: 'Prof. P. Balamurugan',
     headline: 'Real-time inspection on manufacturing lines',
     points: [
-      'Built a real-time industrial visual inspection system: PLC-triggered multi-camera acquisition feeding a C++ inference pipeline.',
-      'Implemented the inspection dashboard with role-based access, annotation, retraining, deployment and live pill statistics.',
-      'Created the data and training workflow and trained a YOLOv8 defect detector reaching 0.67 mAP.',
-      'Selected MobileSAM after benchmarking, for about 40% faster inference at 120–150 ms.',
+      'Built PLC-triggered multi-camera acquisition with the FLIR Spinnaker SDK to inspect pills on high-speed lines, sending accept or reject results back to the PLC.',
+      'Converted PyTorch models to ONNX for a multi-threaded C++ pipeline (ONNX Runtime, TensorRT), enabling 5× faster capture.',
+      'Built a YOLO annotation tool and the data workflow around it, and trained a YOLOv8 defect detector to 0.67 mAP.',
+      'Selected MobileSAM after benchmarking: about 40% faster inference, at 120–150 ms.',
+      'Built a role-based Flask dashboard for annotation, camera setup, retraining, deployment and live statistics.',
     ],
-    stack: ['C++', 'Python', 'ONNX Runtime', 'Spinnaker SDK', 'YOLOv8', 'MobileSAM', 'Flask'],
+    stack: ['C++', 'Python', 'PyTorch', 'ONNX Runtime', 'TensorRT', 'Spinnaker SDK', 'libplctag (PLC)', 'YOLOv8', 'MobileSAM', 'Flask'],
   },
   {
     company: 'IIT Bombay · Systems and Control Department',
@@ -252,14 +354,14 @@ export const experience = [
     period: 'Jun 2024 — Dec 2024',
     place: 'Mumbai, IN',
     guide: 'Prof. Leena Vachhani',
-    headline: 'Edge vision on a spherical robot',
+    headline: 'Edge vision and pipeline inspection',
     points: [
-      'Designed iterative CAD enclosures in Fusion 360 with integrated power management.',
-      'Deployed YOLOv8-nano on a Raspberry Pi with TensorFlow Lite at 110–150 ms per frame.',
-      'Built a Flask remote monitoring service with REST APIs for live video and telemetry.',
-      'Assembled and validated the full prototype: 3D-printed parts, PCB soldering, sensors.',
+      'Deployed a quantised YOLOv8-nano on a Raspberry Pi with TensorFlow Lite at 110–150 ms per frame.',
+      'Built a Flask monitoring service with REST APIs for live video and telemetry.',
+      'Designed Fusion 360 enclosures with power management, then 3D-printed, soldered and integrated the prototype.',
+      'Developed Python peak detection and metal loss calculation for a pipeline inspection robot (Indian Oil Corporation), with automated reports.',
     ],
-    stack: ['Python', 'TensorFlow Lite', 'Raspberry Pi', 'Flask', 'Fusion 360'],
+    stack: ['Python', 'TensorFlow Lite', 'Raspberry Pi', 'Flask', 'Fusion 360', 'Sensor Data'],
   },
   {
     company: 'IIT Bombay · Systems and Control Department',
@@ -278,28 +380,33 @@ export const experience = [
 ];
 
 export const skills = [
-  { line: 'Languages', accent: '#ff6b45', items: ['C++', 'Python', 'SQL', 'JavaScript'] },
+  { line: 'Languages', accent: '#ff6b45', items: ['C++', 'Python', 'SQL', 'JavaScript', 'PHP'] },
   { line: 'Frontend', accent: '#ffb52e', items: ['HTML', 'CSS', 'JavaScript', 'Jinja2'] },
   { line: 'Backend', accent: '#d2ee5a', items: ['Flask', 'FastAPI', 'PHP', 'REST APIs'] },
   {
     line: 'AI & machine learning',
     accent: '#55e0c4',
-    items: ['Deep Learning', 'Reinforcement Learning', 'Model Optimization', 'Edge Deployment', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'NumPy', 'Pandas'],
+    items: ['Deep Learning', 'Reinforcement Learning', 'RAG', 'Model Optimization', 'Edge Deployment', 'PyTorch', 'TensorFlow', 'Hugging Face', 'Scikit-learn', 'NumPy', 'Pandas'],
   },
   {
     line: 'Computer vision',
     accent: '#6fc3ff',
     items: ['OpenCV', 'YOLOv8', 'EfficientDet-D0', 'MobileSAM', 'PaddleOCR PP-Structure'],
   },
-  { line: 'Databases', accent: '#ff92bd', items: ['SQL', 'MariaDB'] },
-  { line: 'DevOps & systems', accent: '#c9b8ff', items: ['Docker', 'Git', 'Linux', 'ONNX Runtime', 'TensorFlow Lite', 'Spinnaker SDK'] },
+  { line: 'Data', accent: '#ff92bd', items: ['Data Pipelines', 'Annotation', 'Quality Checks', 'Dataset Versioning', 'Sensor Data'] },
+  { line: 'Databases & search', accent: '#c9b8ff', items: ['SQL', 'MariaDB', 'FAISS'] },
+  {
+    line: 'Systems & tools',
+    accent: '#ff6b45',
+    items: ['Docker', 'Git', 'Linux', 'ONNX Runtime', 'TensorFlow Lite', 'TensorRT', 'CUDA', 'Spinnaker SDK', 'libplctag (PLC)', 'Unity 3D'],
+  },
   { line: 'Embedded & hardware', accent: '#efe9dc', items: ['Raspberry Pi', 'ESP32', 'STM32', 'Fusion 360'] },
 ];
 
 export const education = {
   degree: 'Bachelor of Engineering',
   field: 'Electronics and Computer Science',
-  school: 'University of Mumbai',
+  school: 'University of Mumbai (SIES Graduate School of Technology)',
   period: '2020 — 2024',
   score: '7.8',
   scale: '10.0',
@@ -307,7 +414,8 @@ export const education = {
 
 export const leadership = {
   org: 'IEEE SIESGST',
-  summary: 'Led video editing, social media creatives and event branding, and mentored juniors across chapter initiatives.',
+  summary:
+    'Led video editing, social media creatives and event branding, helped organise and run chapter events, and mentored juniors, including a hands-on Photoshop workshop.',
   roles: [
     { role: 'Design Volunteer', period: 'Jul 2021 — Feb 2022' },
     { role: 'Design Head', period: 'Mar 2022 — Jan 2023' },
