@@ -89,16 +89,15 @@ export const projects: Project[] = [
       'A plan must respect curved-fuselage height, single-door access, stability, weight and centre-of-gravity limits on the main deck, while getting as much volume on board as it can.',
     contribution: [
       'Developed a transformer-based PPO policy that scores item placements over empty-space pallet representations, with action masks for placement and centre-of-gravity feasibility.',
-      'Trained it with masked PPO over a 10-million-step run, with behaviour cloning and DAgger in the training toolkit.',
+      'Trained it with masked PPO, with behaviour cloning and DAgger in the training toolkit.',
       'Implemented online lookahead and offline whole-manifest planners as baselines across five freighter types.',
       'Built a Unity 3D visualiser with a Python bridge, violation warnings, plan editing with live centre-of-gravity impact and a local LLM (Ollama) assistant.',
       'The project includes a seeded instance generator, a geometry and balance simulator and an independent checker that verifies every plan.',
     ],
     stack: ['Python', 'PPO', 'Reinforcement Learning', 'Transformers', 'Unity 3D', 'Ollama'],
     metrics: [
-      { value: '73.6%', label: 'volume utilisation on 50 unseen instances (offline baseline 72.7%)' },
-      { value: '≈2×', label: 'faster planning than the offline baseline' },
-      { value: '400+', label: 'automated tests, with seeded and reproducible runs' },
+      { value: '3', label: 'planners compared: online lookahead, offline whole-manifest and a learned policy' },
+      { value: '5', label: 'freighter types modelled' },
     ],
     pipeline: [
       { step: 'Generate', detail: 'Seeded instances' },
@@ -153,7 +152,7 @@ export const projects: Project[] = [
     short: 'Pipeline',
     kind: 'Research work · IIT Bombay, Systems and Control · Aug – Dec 2024',
     accent: '#6fc3ff',
-    summary: 'Software that turns a pipeline inspection robot’s sensor readings into metal loss measurements for Indian Oil Corporation.',
+    summary: 'Software that turns a pipeline inspection robot’s sensor readings into metal loss measurements.',
     problem:
       'The robot produces large sensor datasets. Metal loss has to be found and measured from peaks in those signals, then reported in a form stakeholders can use.',
     contribution: [
@@ -325,9 +324,8 @@ export const experience = [
     headline: 'Reinforcement learning for air cargo loading',
     points: [
       'Developed a transformer-based PPO reinforcement learning policy for constrained air cargo loading, with action masks for placement and centre-of-gravity feasibility.',
-      'On 50 unseen instances it reached 73.6% volume utilisation against 72.7% for the offline baseline, planned about 2× faster and produced a legal plan every time.',
       'Implemented offline (whole-manifest) and online (lookahead) planners for pallet allocation, 3D packing, aircraft position assignment and balancing across five freighter types.',
-      'Trained with masked PPO over a 10-million-step run, with behaviour cloning and DAgger in the toolkit, and compared planners on held-out instances.',
+      'Trained with masked PPO, with behaviour cloning and DAgger in the toolkit, and compared planners on held-out instances.',
       'Built a Unity 3D visualiser with a Python bridge, violation warnings, plan editing with live centre-of-gravity impact and a local LLM (Ollama) assistant.',
     ],
     stack: ['Reinforcement Learning', 'PPO', 'Transformers', 'Python', 'Unity 3D', 'Ollama'],
@@ -359,7 +357,7 @@ export const experience = [
       'Deployed a quantised YOLOv8-nano on a Raspberry Pi with TensorFlow Lite at 110–150 ms per frame.',
       'Built a Flask monitoring service with REST APIs for live video and telemetry.',
       'Designed Fusion 360 enclosures with power management, then 3D-printed, soldered and integrated the prototype.',
-      'Developed Python peak detection and metal loss calculation for a pipeline inspection robot (Indian Oil Corporation), with automated reports.',
+      'Developed Python peak detection and metal loss calculation for a pipeline inspection robot, with automated reports.',
     ],
     stack: ['Python', 'TensorFlow Lite', 'Raspberry Pi', 'Flask', 'Fusion 360', 'Sensor Data'],
   },
